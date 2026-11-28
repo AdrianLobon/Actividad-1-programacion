@@ -1,0 +1,124 @@
+import java.util.Scanner;
+
+public class BuscadorArray {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        
+        // 1. Pedir el tamaño del array (debe ser un entero positivo)
+        
+        int tamano;
+        do {
+            System.out.print("Introduce el tamaño del array (positivo): ");
+            tamano = sc.nextInt();
+            if (tamano <= 0) {
+                System.out.println("Error: el tamaño debe ser mayor que 0.");
+            }
+        } while (tamano <= 0); // se repite mientras el tamaño no sea válido
+
+        // Creamos el array con el tamaño indicado
+        int[] numeros = new int[tamano];
+
+       
+        // 2. Pedir los valores para llenar el array
+     
+        for (int i = 0; i < numeros.length; i++) {
+            System.out.print("Introduce el valor de la posición " + i + ": ");
+            numeros[i] = sc.nextInt();
+        }
+
+        // 3. Pedir el número a buscar
+        System.out.print("Introduce el número a buscar: ");
+        int buscado = sc.nextInt();
+
+        // 4a. Contar cuántas veces aparece el número
+        int veces = 0;
+        for (int i = 0; i < numeros.length; i++) {
+            if (numeros[i] == buscado) {
+                veces++;
+            }
+        }
+
+        // 4b. Mostrar si existe y en qué posiciones aparece
+        System.out.println();
+        System.out.println("Array introducido: " + arrayATexto(numeros));
+
+        if (veces == 0) {
+            // El número no está en el array
+            System.out.println("El número " + buscado + " NO existe en el array.");
+        } else {
+            System.out.print("El número " + buscado + " existe en las posiciones: ");
+            for (int i = 0; i < numeros.length; i++) {
+                if (numeros[i] == buscado) {
+                    System.out.print(i + " ");
+                }
+            }
+            System.out.println();
+            System.out.println("Aparece " + veces + " vez/veces.");
+        }
+
+        // 4c. Subarray con los números MAYORES que el buscado
+        //     Paso 1: contar cuántos cumplen la condición
+                int cuantosMayores = 0;
+        for (int i = 0; i < numeros.length; i++) {
+            if (numeros[i] > buscado) {
+                cuantosMayores++;
+            }
+        }
+
+        //     Paso 2: crear el array con el tamaño exacto
+        int[] mayores = new int[cuantosMayores];
+
+        //     Paso 3: rellenarlo (j es el índice del nuevo array)
+        int j = 0;
+        for (int i = 0; i < numeros.length; i++) {
+            if (numeros[i] > buscado) {
+                mayores[j] = numeros[i];
+                j++;
+            }
+        }
+
+                // 4d. Subarray con los números MENORES O IGUALES al buscado
+        //     (mismos tres pasos: contar, crear y rellenar)
+                int cuantosMenoresIguales = 0;
+        for (int i = 0; i < numeros.length; i++) {
+            if (numeros[i] <= buscado) {
+                cuantosMenoresIguales++;
+            }
+        }
+
+        int[] menoresIguales = new int[cuantosMenoresIguales];
+
+        j = 0; // reutilizamos j, reiniciándolo a 0
+        for (int i = 0; i < numeros.length; i++) {
+            if (numeros[i] <= buscado) {
+                menoresIguales[j] = numeros[i];
+                j++;
+            }
+        }
+
+        // Mostrar los resultados de los subarrays
+                System.out.println("Mayores que " + buscado + ": " + arrayATexto(mayores));
+        System.out.println("Menores o iguales que " + buscado + ": " + arrayATexto(menoresIguales));
+
+        sc.close(); // cerramos el Scanner
+    }
+
+    /**
+     * Convierte un array de enteros en un texto con formato [1, 2, 3].
+     * Si el array está vacío devuelve [].
+     */
+    public static String arrayATexto(int[] array) {
+        String texto = "[";
+        for (int i = 0; i < array.length; i++) {
+            texto += array[i];
+                        if (i < array.length - 1) {
+                texto += ", ";
+            }
+        }
+        texto += "]";
+        return texto;
+    }
+}
+
