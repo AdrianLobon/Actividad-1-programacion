@@ -1,0 +1,99 @@
+import java.util.Scanner;
+
+public class MatrizSumas {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // 1. Pedir filas y columnas mayores que 0)
+        int filas;
+        do {
+            System.out.print("Introduce el número de filas (mayor que 0): ");
+            filas = sc.nextInt();
+            if (filas <= 0) {
+                System.out.println("Error: las filas deben ser mayores que 0.");
+            }
+        } while (filas <= 0);
+
+        int columnas;
+        do {
+            System.out.print("Introduce el número de columnas (mayor que 0): ");
+            columnas = sc.nextInt();
+            if (columnas <= 0) {
+                System.out.println("Error: las columnas deben ser mayores que 0.");
+            }
+        } while (columnas <= 0);
+
+        // 2. Crear la matriz y rellenarla: cada celda vale i + j
+       
+        int[][] matriz = new int[filas][columnas];
+
+        for (int i = 0; i < filas; i++) {          // recorre las filas
+            for (int j = 0; j < columnas; j++) {   // recorre las columnas de cada fila
+                matriz[i][j] = i + j;
+            }
+        }
+
+        // 3. Mostrar la matriz en forma de tabla (alineada)
+        // El valor más grande de la matriz es el de la última celda:
+        
+        int maximo = (filas - 1) + (columnas - 1);
+        int ancho = String.valueOf(maximo).length() + 1; // dígitos + 1 espacio de separación
+
+        System.out.println();
+        System.out.println("Matriz " + filas + "x" + columnas + ":");
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < columnas; j++) {
+                System.out.printf("%" + ancho + "d", matriz[i][j]);
+            }
+            System.out.println(); 
+        }
+
+        // 4a. Suma de todos los elementos de la matriz
+       
+        int sumaTotal = 0;
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < columnas; j++) {
+                sumaTotal += matriz[i][j];
+            }
+        }
+        System.out.println();
+        System.out.println("Suma de todos los elementos: " + sumaTotal);
+
+        // 4b. Suma de cada fila
+       
+        System.out.println();
+        System.out.println("Suma de cada fila:");
+        for (int i = 0; i < filas; i++) {
+            int sumaFila = 0; // se reinicia a 0 al empezar cada fila
+            for (int j = 0; j < columnas; j++) {
+                sumaFila += matriz[i][j];
+            }
+            System.out.println("  Fila " + i + ": " + sumaFila);
+        }
+
+        // 4c. Suma de cada columna
+        System.out.println();
+        System.out.println("Suma de cada columna:");
+        for (int j = 0; j < columnas; j++) {
+            int sumaColumna = 0; // se reinicia a 0 al empezar cada columna
+            for (int i = 0; i < filas; i++) {
+                sumaColumna += matriz[i][j];
+            }
+            System.out.println("  Columna " + j + ": " + sumaColumna);
+        }
+
+        // 5. Diagonal principal (elementos donde i == j)
+        // Si la matriz no es cuadrada, la diagonal llega hasta el menor
+        int limite = Math.min(filas, columnas);
+
+        System.out.println();
+        System.out.print("Diagonal principal: ");
+        for (int i = 0; i < limite; i++) {
+            System.out.print(matriz[i][i] + " ");
+        }
+        System.out.println();
+
+        sc.close(); 
+    }
+}
